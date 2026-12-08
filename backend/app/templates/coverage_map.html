@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RuralConnect6G | Coverage Planner</title>
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+</head>
+
+<body>
+    <header class="topbar">
+        <div>
+            <h1>RuralConnect<span>6G</span></h1>
+            <p>Rural wireless coverage planning</p>
+        </div>
+        <div class="header-status">
+            <span class="status-dot"></span>
+            Simulation environment
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <section class="panel">
+                <h2>Coverage simulation</h2>
+                <p class="muted">
+                    Configure a propagation scenario and evaluate coverage.
+                </p>
+
+                <form id="simulation-form">
+                    <label for="base-station">Base station</label>
+                    <select id="base-station" required>
+                        <option value="">Loading base stations...</option>
+                    </select>
+
+                    <label for="condition">Propagation condition</label>
+                    <select id="condition">
+                        <option value="los">Line of Sight (LOS)</option>
+                        <option value="nlos">Non-Line of Sight (NLOS)</option>
+                    </select>
+
+                    <div class="field-row">
+                        <div>
+                            <label for="radius">Radius (metres)</label>
+                            <input id="radius" type="number"
+                                   value="1000" min="100" max="10000">
+                        </div>
+                        <div>
+                            <label for="resolution">Resolution (metres)</label>
+                            <input id="resolution" type="number"
+                                   value="250" min="50" max="1000">
+                        </div>
+                    </div>
+
+                    <label for="signal-power">
+                        Reference signal power (dBm)
+                    </label>
+                    <input id="signal-power" type="number"
+                           value="20" step="0.1">
+
+                    <button id="simulate-button" type="submit">
+                        Run simulation
+                    </button>
+                </form>
+
+                <p id="message" class="message">
+                    Select a base station to begin.
+                </p>
+            </section>
+
+            <section class="panel">
+                <h2>Coverage quality</h2>
+                <div class="legend">
+                    <div><span class="swatch excellent"></span> Excellent</div>
+                    <div><span class="swatch good"></span> Good</div>
+                    <div><span class="swatch fair"></span> Fair</div>
+                    <div><span class="swatch poor"></span> Poor</div>
+                    <div><span class="swatch no-coverage"></span> No coverage</div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Simulation summary</h2>
+                <div id="summary" class="summary">
+                    <p class="muted">No simulation results yet.</p>
+                </div>
+            </section>
+        </aside>
+
+        <section class="map-section">
+            <div class="map-heading">
+                <div>
+                    <h2>Geographic coverage map</h2>
+                    <p class="muted">
+                        Simulated radio coverage around candidate infrastructure.
+                    </p>
+                </div>
+                <span id="scenario-label" class="scenario-label">
+                    No active simulation
+                </span>
+            </div>
+
+            <div id="map"></div>
+
+            <p class="map-note">
+                Coverage points represent model estimates, not field measurements.
+                Map tiles require an internet connection.
+            </p>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="{{ url_for('static', filename='js/coverage.js') }}"></script>
+</body>
+</html>
